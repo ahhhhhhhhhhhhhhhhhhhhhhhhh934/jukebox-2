@@ -31,11 +31,12 @@ jobs:
           build-config: Release
           upload: false
 
-      - name: Prepare local Jukebox dependency
+      - name: Prepare local Jukebox dependency and API header
         shell: bash
         run: |
-          mkdir -p external-mods
+          mkdir -p external-mods pause-button/include/fleym.nongd
           cp build-${{ matrix.target }}/fleym.nongd.geode external-mods/
+          cp include/fleym.nongd/api.hpp pause-button/include/fleym.nongd/api.hpp
 
       - name: Build separate pause-button mod
         uses: geode-sdk/build-geode-mod-docker@v1
