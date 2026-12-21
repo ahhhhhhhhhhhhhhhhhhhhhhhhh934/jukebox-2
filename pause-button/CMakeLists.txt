@@ -5,6 +5,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 project(jukebox-pause-button VERSION 1.0.0)
 add_library(${PROJECT_NAME} SHARED src/main.cpp)
 
+# The companion builds from this subdirectory, while the exported Jukebox
+# API header lives in the main repository's include/ directory.
+target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../include")
+
 if(NOT DEFINED ENV{GEODE_SDK})
   message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK.")
 endif()
