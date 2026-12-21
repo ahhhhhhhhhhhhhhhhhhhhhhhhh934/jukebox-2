@@ -37,6 +37,8 @@ jobs:
           mkdir -p external-mods pause-button/include/fleym.nongd
           cp build-${{ matrix.target }}/fleym.nongd.geode external-mods/
           cp include/fleym.nongd/api.hpp pause-button/include/fleym.nongd/api.hpp
+          mkdir -p pause-button/resources/fleym.nongd-pause-button
+          cp pause-button/resources/JB_PinDisc.png pause-button/resources/fleym.nongd-pause-button/JB_PinDisc.png
 
       - name: Build separate pause-button mod
         uses: geode-sdk/build-geode-mod-docker@v1
