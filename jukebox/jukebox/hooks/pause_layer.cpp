@@ -9,6 +9,7 @@
 #include <Geode/cocos/sprite_nodes/CCSprite.h>
 
 #include <optional>
+#include <utility>
 #include <vector>
 
 #include "jukebox/ui/nong_dropdown_layer.hpp"
@@ -50,10 +51,7 @@ class $modify(JukeboxPauseLayer, PauseLayer) {
         auto* gameManager = GameManager::get();
         auto* playLayer = gameManager ? gameManager->m_playLayer : nullptr;
         auto* level = playLayer ? playLayer->m_level : nullptr;
-        if (!level) {
-            geode::Notification::create("No active level found", NotificationIcon::Warning)->show();
-            return;
-        }
+        if (!level) return;
 
         // Jukebox stores RobTop music under negative IDs (-1 for track 0,
         // -2 for track 1, etc.). Custom songs keep their normal positive ID.
@@ -72,10 +70,7 @@ class $modify(JukeboxPauseLayer, PauseLayer) {
             songID,
             levelID
         );
-        if (!popup) {
-            geode::Notification::create("Could not open Jukebox", NotificationIcon::Error)->show();
-            return;
-        }
+        if (!popup) return;
 
         popup->setZOrder(106);
         popup->show();
