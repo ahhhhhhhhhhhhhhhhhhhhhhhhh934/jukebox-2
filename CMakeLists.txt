@@ -10,7 +10,7 @@ endif()
 
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(jukebox VERSION 3.9.1)
+project(jukebox VERSION 3.9.2)
 
 # osxcross builds break with LTO + universal build apparently
 if(NOT APPLE)
