@@ -15,7 +15,7 @@ using namespace geode::prelude;
 class $modify(JukeboxPauseButtonLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
-        auto* disc = CCSprite::createWithSpriteFrameName("JB_PinDisc.png"_spr);
+        auto* disc = CCSprite::create("JB_PinDisc.png"_spr);
         if (!disc) {
             log::warn("Jukebox pause button: Jukebox sprite is unavailable");
             return;
