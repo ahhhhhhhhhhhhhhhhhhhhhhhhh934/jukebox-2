@@ -11,6 +11,11 @@
   },
   "developer": "eh",
   "description": "Adds a Jukebox button to the Geometry Dash level pause menu.",
+  "resources": {
+    "sprites": [
+      "resources/JB_PinDisc.png"
+    ]
+  },
   "dependencies": {
     "fleym.nongd": ">=3.10.0"
   }
