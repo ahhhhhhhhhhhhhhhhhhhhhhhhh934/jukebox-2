@@ -1,6 +1,6 @@
 {
   "geode": "6.1.0",
-  "version": "3.9.2",
+  "version": "3.10.0",
   "id": "fleym.nongd",
   "name": "Jukebox",
   "gd": {
@@ -104,5 +104,10 @@
         "resources/*.png"
       ]
     }
+  },
+  "api": {
+    "include": [
+      "include/fleym.nongd/api.hpp"
+    ]
   }
 }
