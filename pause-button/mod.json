@@ -1,0 +1,17 @@
+{
+  "geode": "6.1.0",
+  "version": "1.0.0",
+  "id": "fleym.nongd-pause-button",
+  "name": "Jukebox Pause Button",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "developer": "eh",
+  "description": "Adds a Jukebox button to the Geometry Dash level pause menu.",
+  "dependencies": {
+    "fleym.nongd": ">=3.9.2"
+  }
+}
