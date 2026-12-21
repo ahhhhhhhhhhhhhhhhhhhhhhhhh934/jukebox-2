@@ -12,6 +12,6 @@
   "developer": "eh",
   "description": "Adds a Jukebox button to the Geometry Dash level pause menu.",
   "dependencies": {
-    "fleym.nongd": ">=3.9.2"
+    "fleym.nongd": ">=3.10.0"
   }
 }
