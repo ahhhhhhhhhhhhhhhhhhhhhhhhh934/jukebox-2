@@ -33,7 +33,7 @@ class $modify(JukeboxPauseButtonLayer, PauseLayer) {
         menu->setID("jukebox-pause-menu"_spr);
         menu->addChild(button);
         auto winSize = CCDirector::sharedDirector()->getWinSize();
-        menu->setPosition({winSize.width - 28.f, winSize.height * 0.5f - 12.f});
+        menu->setPosition({winSize.width - 38.f, winSize.height * 0.5f - 12.f});
         this->addChild(menu, 1000);
     }
 
