@@ -1,8 +1,8 @@
 {
   "geode": "6.1.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "id": "fleym.nongd-pause-button",
-  "name": "Jukebox Pause Button",
+  "name": "Jukebox in Pause Menu",
   "gd": {
     "win": "2.2091",
     "mac": "2.2091",
@@ -10,7 +10,12 @@
     "ios": "2.2091"
   },
   "developer": "eh",
-  "description": "Adds a Jukebox button to the Geometry Dash level pause menu.",
+  "description": "Adds a Jukebox disc button to the Geometry Dash level pause menu, letting you open Jukebox song management without leaving the level.",
+  "tags": [
+    "enhancement",
+    "music",
+    "utility"
+  ],
   "resources": {
     "sprites": [
       "resources/JB_PinDisc.png"
