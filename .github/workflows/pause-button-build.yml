@@ -1,0 +1,51 @@
+name: Build Jukebox Pause Button
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/separate-pause-button-api
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build companion for ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - android32
+          - android64
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build Jukebox API dependency
+        uses: geode-sdk/build-geode-mod-docker@v1
+        with:
+          sdk: "given"
+          target: ${{ matrix.target }}
+          build-config: Release
+          upload: false
+
+      - name: Prepare local Jukebox dependency and API header
+        shell: bash
+        run: |
+          mkdir -p external-mods pause-button/include/fleym.nongd
+          cp build-${{ matrix.target }}/fleym.nongd.geode external-mods/
+          cp include/fleym.nongd/api.hpp pause-button/include/fleym.nongd/api.hpp
+          mkdir -p pause-button/resources/fleym.nongd-pause-button
+          cp pause-button/resources/JB_PinDisc.png pause-button/resources/fleym.nongd-pause-button/JB_PinDisc.png
+
+      - name: Build separate pause-button mod
+        uses: geode-sdk/build-geode-mod-docker@v1
+        with:
+          path: pause-button
+          external-mods: external-mods
+          sdk: "given"
+          target: ${{ matrix.target }}
+          build-config: Release
+          upload: true

@@ -10,9 +10,8 @@ endif()
 
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(jukebox VERSION 3.9.1)
+project(jukebox VERSION 3.10.0)
 
-# osxcross builds break with LTO + universal build apparently
 if(NOT APPLE)
   set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
 endif()
@@ -31,8 +30,7 @@ file(GLOB SOURCES
 )
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
-target_include_directories(${PROJECT_NAME} PUBLIC jukebox)
-
+target_include_directories(${PROJECT_NAME} PUBLIC jukebox include)
 
 if(NOT DEFINED ENV{GEODE_SDK})
   message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable to point to Geode")
@@ -40,10 +38,7 @@ else()
   message(STATUS "Found Geode: $ENV{GEODE_SDK}")
 endif()
 
-# trick clang-format / clang-tidy to include geode as <Geode/...>
 set(GEODE_SET_TARGET_AS_SYSTEM ON)
-
 add_subdirectory($ENV{GEODE_SDK} $ENV{GEODE_SDK}/build)
-
 target_link_libraries(${PROJECT_NAME} geode-sdk)
 setup_geode_mod(${PROJECT_NAME})
