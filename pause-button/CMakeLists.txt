@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21.0)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-project(jukebox-pause-button VERSION 1.0.4)
+project(jukebox-pause-button VERSION 1.0.5)
 add_library(${PROJECT_NAME} SHARED src/main.cpp)
 
 # The workflow stages the exported Jukebox API header in this standalone
